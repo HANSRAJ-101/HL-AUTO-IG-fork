@@ -18,6 +18,7 @@ import {
   DISCORD_MAX_FILE_BYTES,
   DEFAULT_USER_AGENT
 } from './mediaDownloadService.js';
+import { awardReelSharePoints } from './reelsLeaderboardService.js';
 import { logger } from '../utils/logger.js';
 
 const CHECK_INTERVAL_MS = Math.max(15, Number(process.env.CHECK_INTERVAL_SECONDS || 60)) * 1000;
@@ -401,6 +402,16 @@ export async function checkAndRelayGuild(targetId, client, isManual = false, pas
       if (relayed) {
         postedIds.add(reel.shortcode);
         postedCount++;
+
+        if (config.targetType !== 'dm') {
+          const creditUserId = config.setupByUserId || client.user?.id;
+          const channelObj = config.autoReelChannelId
+            ? await client.channels.fetch(config.autoReelChannelId).catch(() => null)
+            : null;
+          if (creditUserId) {
+            await awardReelSharePoints(creditUserId, targetId, channelObj, client, reel.url).catch(() => {});
+          }
+        }
       }
     }
 

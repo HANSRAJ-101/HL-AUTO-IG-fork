@@ -67,6 +67,7 @@ export const execute = async (interaction) => {
     const config = getGuildConfig(targetId);
     config.targetType = isDM ? 'dm' : 'guild';
     config.dmUserId = isDM ? interaction.user.id : null;
+    config.setupByUserId = interaction.user.id;
     config.autoReelEnabled = true;
     config.autoReelLink = parsed.cleanUrl || link;
 
