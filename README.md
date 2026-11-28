@@ -8,6 +8,17 @@
     <a href="https://github.com/hansrajlabsofficial/HL-AUTO-IG">GitHub</a> &nbsp;|&nbsp;
     <a href="https://discord.gg/NVFeE5ygF2">Discord</a>
   </p>
+  <p>
+    <a href="https://github.com/hansrajlabsofficial/HL-AUTO-IG/stargazers">
+      <img src="https://img.shields.io/github/stars/hansrajlabsofficial/HL-AUTO-IG?style=for-the-badge&logo=github&color=E1306C" alt="GitHub Stars" />
+    </a>
+    <a href="https://github.com/hansrajlabsofficial/HL-AUTO-IG/network/members">
+      <img src="https://img.shields.io/github/forks/hansrajlabsofficial/HL-AUTO-IG?style=for-the-badge&logo=github&color=5865F2" alt="GitHub Forks" />
+    </a>
+    <a href="https://discord.gg/NVFeE5ygF2">
+      <img src="https://img.shields.io/badge/Support-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord Support" />
+    </a>
+  </p>
 </div>
 
 A simple, lightweight Discord.js v14 bot that automatically downloads & uploads Instagram Reels/Posts/Stories when links are shared in chat, monitors Instagram profiles, and provides an on-demand `/download` slash command (in Servers & DMs).
@@ -47,6 +58,13 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
    ```bash
    npm start
    ```
+
+## ⭐ Support This Repository
+
+If you find **HL-AUTO-IG** useful:
+- Give this repository a **⭐ Star** on GitHub: https://github.com/hansrajlabsofficial/HL-AUTO-IG
+- **Fork** the repo to customize or host your own instance: https://github.com/hansrajlabsofficial/HL-AUTO-IG/fork
+- Need help or support? Join our **Discord Server**: https://discord.gg/NVFeE5ygF2
 
 ---
 
