@@ -20,13 +20,14 @@ export async function registerCommands() {
   const body = commandModules.map((cmd) => cmd.data.toJSON());
   const rest = new REST({ version: '10' }).setToken(token);
 
-  // Always register globally so User Install & Bot DMs work everywhere
+  // Register globally only (works in all servers, Bot DMs, and User Install without duplicates)
   await rest.put(Routes.applicationCommands(clientId), { body });
   logger.info(`[Commands] Registered ${body.length} global slash command(s).`);
 
+  // Clear any legacy guild-scoped commands so they don't appear twice alongside global commands
   if (guildId) {
-    await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body });
-    logger.info(`[Commands] Synced ${body.length} guild slash command(s) to ${guildId}.`);
+    await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: [] });
+    logger.info(`[Commands] Cleared duplicate guild-scoped commands on ${guildId}.`);
   }
 }
 
