@@ -211,6 +211,10 @@ export async function awardReelSharePoints(userId, guildId, channel, client, raw
   }
 
   const data = getGuildLeaderboardData(guildId);
+  const existingSum = Object.values(data.users || {}).reduce((acc, u) => acc + Number(u?.points || 0), 0);
+  const prevTotalReels = Number.isFinite(data.totalReels) ? Number(data.totalReels) : existingSum;
+  const totalReels = prevTotalReels + 1;
+
   const prevPoints = Number(data.users[userId]?.points || 0);
   const newPoints = prevPoints + 1;
   const prevRank = getRankForPoints(prevPoints);
@@ -220,23 +224,52 @@ export async function awardReelSharePoints(userId, guildId, channel, client, raw
     points: newPoints,
     lastUpdated: Date.now()
   };
+  data.totalReels = totalReels;
   saveGuildLeaderboardData(guildId, data);
 
-  if (newRank !== prevRank) {
-    const alertChannelId = data.channelId || (process.env.LEADERBOARD_CHANNEL_ID || '').trim() || null;
-    let alertChannel = channel;
-    if (alertChannelId && client) {
-      const fetched = await client.channels.fetch(alertChannelId).catch(() => null);
-      if (fetched && fetched.isTextBased()) alertChannel = fetched;
+  const alertChannelId = data.channelId || (process.env.LEADERBOARD_CHANNEL_ID || '').trim() || null;
+  let alertChannel = channel;
+  if (alertChannelId && client) {
+    const fetched = await client.channels.fetch(alertChannelId).catch(() => null);
+    if (fetched && fetched.isTextBased()) alertChannel = fetched;
+  }
+
+  const isTenReelMilestone = totalReels > 0 && totalReels % 10 === 0;
+  const leveledUp = newRank !== prevRank;
+
+  if (isTenReelMilestone && alertChannel && alertChannel.isTextBased()) {
+    const pingEveryone = String(process.env.LEADERBOARD_PING_EVERYONE ?? 'false').toLowerCase() === 'true';
+    const milestoneLines = [
+      `${pingEveryone ? '@everyone ' : ''}🎉 **Congratulations!** **${totalReels} reels** completed in this server! Shoutout to <@${userId}> for sharing reel #${totalReels}! 🎞️🏆`
+    ];
+    if (leveledUp) {
+      milestoneLines.push(`✨ <@${userId}> also leveled up to **${newRank}** (**${newPoints} points**)!`);
     }
-    if (alertChannel && alertChannel.isTextBased()) {
-      await alertChannel
-        .send(`🎉 <@${userId}> leveled up to **${newRank}**! (**${newPoints} points**)`)
-        .catch(() => {});
+
+    const alertPayload = {
+      content: milestoneLines.join('\n'),
+      embeds: [buildLeaderboardEmbed(guildId)]
+    };
+    if (pingEveryone) {
+      alertPayload.allowedMentions = { parse: ['everyone'] };
     }
+
+    const sentAlert = await alertChannel.send(alertPayload).catch(() => null);
+    if (sentAlert) {
+      data.channelId = alertChannel.id;
+      data.messageId = sentAlert.id;
+      saveGuildLeaderboardData(guildId, data);
+    }
+    return { points: newPoints, rank: newRank, leveledUp, totalReels, milestoneAlert: true };
+  }
+
+  if (leveledUp && alertChannel && alertChannel.isTextBased()) {
+    await alertChannel
+      .send(`🎉 Congratulations <@${userId}>! You leveled up to **${newRank}**! (**${newPoints} points**)`)
+      .catch(() => {});
   }
 
   await updateLiveLeaderboard(guildId, client);
 
-  return { points: newPoints, rank: newRank, leveledUp: newRank !== prevRank };
+  return { points: newPoints, rank: newRank, leveledUp, totalReels, milestoneAlert: false };
 }

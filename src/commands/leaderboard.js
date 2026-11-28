@@ -171,6 +171,7 @@ export const execute = async (interaction) => {
 
     const store = getGuildLeaderboardData(interaction.guildId);
     store.users = {};
+    store.totalReels = 0;
     saveGuildLeaderboardData(interaction.guildId, store);
 
     return interaction.reply({

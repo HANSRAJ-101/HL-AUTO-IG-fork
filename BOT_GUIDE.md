@@ -123,7 +123,7 @@ npm run deploy
 ### Top 10 Reels Leaderboard (`/leaderboard`)
 - `/leaderboard top` — Displays the server's **Top 10 Reels Sharers Leaderboard** (1 point per shared reel/media; optional `announce:true` for `@everyone`).
 - `/leaderboard rank` — Shows your (or another member's) rank, points, and tier (`Newcomer 🌱` → `Reel Scout 🎬` → `Clip Curator 🎞️` → `Trend Hunter 🔥` → `Viral Master ⚡` → `Reel Legend 👑`).
-- `/leaderboard setup` — Posts a live auto-updating Top 10 Leaderboard in a channel.
+- `/leaderboard setup` — Posts a live auto-updating Top 10 Leaderboard in a channel (or set `LEADERBOARD_CHANNEL_ID` in `.env` for automatic alerts, including a **congrats leaderboard alert after every 10 reels**).
 - `/leaderboard reset` — Resets server leaderboard points.
 
 ---
