@@ -11,6 +11,7 @@ import {
   checkAndRelayGuild,
   parseInstagramLink
 } from '../services/autoReelService.js';
+import { BOT_LOGO_URL, BOT_BANNER_URL, COPYRIGHT_FOOTER } from '../utils/branding.js';
 
 export const data = new SlashCommandBuilder()
   .setName('autoreel')
@@ -89,12 +90,14 @@ export const execute = async (interaction) => {
     const embed = new EmbedBuilder()
       .setColor(0xE1306C)
       .setTitle('✅ Auto Reel Post Enabled')
+      .setThumbnail(BOT_LOGO_URL)
+      .setImage(BOT_BANNER_URL)
       .addFields(
         { name: '📢 Destination', value: destinationLabel, inline: true },
         { name: '🔗 Source', value: config.autoReelLink, inline: false },
         { name: '📡 Initial Scan', value: scanResult.message, inline: false }
       )
-      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' })
+      .setFooter({ text: COPYRIGHT_FOOTER })
       .setTimestamp();
 
     return interaction.editReply({ embeds: [embed] });
@@ -120,6 +123,8 @@ export const execute = async (interaction) => {
     const embed = new EmbedBuilder()
       .setColor(config.autoReelEnabled ? 0x00C853 : 0xFF5252)
       .setTitle('📊 Auto Reel Monitor Status')
+      .setThumbnail(BOT_LOGO_URL)
+      .setImage(BOT_BANNER_URL)
       .addFields(
         { name: 'Status', value: config.autoReelEnabled ? '🟢 Active' : '🔴 Disabled', inline: true },
         { name: 'Destination', value: destinationLabel, inline: true },
@@ -131,7 +136,7 @@ export const execute = async (interaction) => {
           inline: true
         }
       )
-      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' })
+      .setFooter({ text: COPYRIGHT_FOOTER })
       .setTimestamp();
 
     return interaction.reply({ embeds: [embed], ephemeral: true });

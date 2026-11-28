@@ -6,6 +6,7 @@ import {
   InteractionContextType
 } from 'discord.js';
 import { downloadMedia, buildMediaResponse, detectPlatform } from '../services/mediaDownloadService.js';
+import { BOT_LOGO_URL, COPYRIGHT_FOOTER } from '../utils/branding.js';
 import { logger } from '../utils/logger.js';
 
 export const data = new SlashCommandBuilder()
@@ -118,8 +119,9 @@ export const execute = async (interaction) => {
     const errorEmbed = new EmbedBuilder()
       .setColor(0xFF0055)
       .setTitle('❌ Invalid URL')
+      .setThumbnail(BOT_LOGO_URL)
       .setDescription('Please provide a valid HTTP or HTTPS media link or profile!\nExample: `https://www.instagram.com/reel/...`')
-      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' });
+      .setFooter({ text: COPYRIGHT_FOOTER });
 
     return sendSafeReply(interaction, { embeds: [errorEmbed] }).catch(() => {});
   }
@@ -138,12 +140,13 @@ export const execute = async (interaction) => {
       const failEmbed = new EmbedBuilder()
         .setColor(0xFF3366)
         .setTitle('⚠️ Media Download Notice')
+        .setThumbnail(BOT_LOGO_URL)
         .setDescription(
           `Couldn't extract the ${type} from this link: ${result.error || 'Server error or private media.'}\n\n` +
           `• Make sure the post or account is **public** (or configure cookies).\n` +
           `• Check if the URL is correct and not expired.`
         )
-        .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' });
+        .setFooter({ text: COPYRIGHT_FOOTER });
 
       return sendSafeReply(interaction, { embeds: [failEmbed] }).catch(() => {});
     }
@@ -181,8 +184,9 @@ export const execute = async (interaction) => {
     const errEmbed = new EmbedBuilder()
       .setColor(0xFF0000)
       .setTitle('❌ Download Failed')
+      .setThumbnail(BOT_LOGO_URL)
       .setDescription('Could not download this media. Please ensure the link is valid and public, then try again.')
-      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' });
+      .setFooter({ text: COPYRIGHT_FOOTER });
 
     await sendSafeReply(interaction, { embeds: [errEmbed] }).catch(() => {});
   }

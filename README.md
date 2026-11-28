@@ -1,8 +1,14 @@
-# HL-AUTO-IG
-
-**Owner:** VAGHELA HANSRAJ SINH  
-**GitHub:** https://github.com/hansrajlabsofficial/HL-AUTO-IG  
-**Discord:** https://discord.gg/NVFeE5ygF2
+<div align="center">
+  <img src="https://i.postimg.cc/pLnrwn1G/HL-AUTO-IG-HL-Hansraj-Labs.gif" alt="HL-AUTO-IG Banner" width="100%" />
+  <br /><br />
+  <img src="https://i.postimg.cc/1zkGxQHY/HL-AUTO-IG-HL-Hansraj-Labs.png" alt="HL-AUTO-IG Logo" width="120" />
+  <h1>HL-AUTO-IG</h1>
+  <p>
+    <strong>Owner:</strong> VAGHELA HANSRAJ SINH &nbsp;|&nbsp;
+    <a href="https://github.com/hansrajlabsofficial/HL-AUTO-IG">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://discord.gg/NVFeE5ygF2">Discord</a>
+  </p>
+</div>
 
 A simple, lightweight Discord.js v14 bot that automatically downloads & uploads Instagram Reels/Posts/Stories when links are shared in chat, monitors Instagram profiles, and provides an on-demand `/download` slash command (in Servers & DMs).
 
