@@ -3,6 +3,7 @@ import { Client, Collection, Events, GatewayIntentBits, MessageFlags, Partials }
 import { commandModules, registerCommands } from './deploy-commands.js';
 import { startAutoReelMonitor, stopAutoReelMonitor } from './services/autoReelService.js';
 import { handleAutoLinkMessage } from './services/autoLinkService.js';
+import { initLeaderboardFromEnv } from './services/reelsLeaderboardService.js';
 import { logger } from './utils/logger.js';
 
 if (!process.env.DISCORD_TOKEN) {
@@ -39,6 +40,7 @@ client.once(Events.ClientReady, async (readyClient) => {
   }
 
   startAutoReelMonitor(readyClient);
+  initLeaderboardFromEnv(readyClient).catch(() => {});
 });
 
 client.on(Events.MessageCreate, async (message) => {

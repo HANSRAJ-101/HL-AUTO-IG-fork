@@ -145,12 +145,46 @@ export async function updateLiveLeaderboard(guildId, client) {
       }
     }
 
-    const sent = await channel.send({ embeds: [embed] });
+    const pingEveryone = String(process.env.LEADERBOARD_PING_EVERYONE ?? 'false').toLowerCase() === 'true';
+    const headerContent = pingEveryone
+      ? '@everyone 📢 **You can also participate! Send Instagram reels and post URL for automatic download! 🎞️✨**'
+      : '📢 **You can also participate! Send Instagram reels and post URL for automatic download! 🎞️✨**';
+
+    const postPayload = { content: headerContent, embeds: [embed] };
+    if (pingEveryone) {
+      postPayload.allowedMentions = { parse: ['everyone'] };
+    }
+
+    const sent = await channel.send(postPayload);
     data.channelId = targetChannelId;
     data.messageId = sent.id;
     saveGuildLeaderboardData(guildId, data);
   } catch (err) {
     logger.debug(`[Leaderboard] Live update notice: ${err.message}`);
+  }
+}
+
+/**
+ * Initializes live leaderboard automatically on startup when LEADERBOARD_CHANNEL_ID is configured in .env.
+ */
+export async function initLeaderboardFromEnv(client) {
+  const envChannelId = (process.env.LEADERBOARD_CHANNEL_ID || '').trim();
+  if (!envChannelId || !client?.guilds) return;
+
+  try {
+    const channel = await client.channels.fetch(envChannelId).catch(() => null);
+    if (!channel || !channel.guildId || !channel.isTextBased()) return;
+
+    const data = getGuildLeaderboardData(channel.guildId);
+    if (!data.channelId) {
+      data.channelId = envChannelId;
+      saveGuildLeaderboardData(channel.guildId, data);
+    }
+
+    await updateLiveLeaderboard(channel.guildId, client);
+    logger.info(`[Leaderboard] Automatic leaderboard alert active in #${channel.name} (${envChannelId}).`);
+  } catch (err) {
+    logger.debug(`[Leaderboard] Env init notice: ${err.message}`);
   }
 }
 
@@ -188,10 +222,18 @@ export async function awardReelSharePoints(userId, guildId, channel, client, raw
   };
   saveGuildLeaderboardData(guildId, data);
 
-  if (newRank !== prevRank && channel && channel.isTextBased()) {
-    await channel
-      .send(`🎉 <@${userId}> leveled up to **${newRank}**! (**${newPoints} points**)`)
-      .catch(() => {});
+  if (newRank !== prevRank) {
+    const alertChannelId = data.channelId || (process.env.LEADERBOARD_CHANNEL_ID || '').trim() || null;
+    let alertChannel = channel;
+    if (alertChannelId && client) {
+      const fetched = await client.channels.fetch(alertChannelId).catch(() => null);
+      if (fetched && fetched.isTextBased()) alertChannel = fetched;
+    }
+    if (alertChannel && alertChannel.isTextBased()) {
+      await alertChannel
+        .send(`🎉 <@${userId}> leveled up to **${newRank}**! (**${newPoints} points**)`)
+        .catch(() => {});
+    }
   }
 
   await updateLiveLeaderboard(guildId, client);
