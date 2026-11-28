@@ -126,6 +126,9 @@ npm run deploy
 - `/leaderboard setup` — Posts a live auto-updating Top 10 Leaderboard in a channel (or set `LEADERBOARD_CHANNEL_ID` in `.env` for automatic alerts, including a **congrats leaderboard alert after every 10 reels**).
 - `/leaderboard reset` — Resets server leaderboard points.
 
+### Help & Support (`/help`)
+- `/help` — Works in Servers and DMs. Shows all features, quick setup guide, and GitHub Star / Fork / Discord support links.
+
 ---
 
 ## 7. Free Hosting on Bot-Hosting.net (`https://bot-hosting.net/`)

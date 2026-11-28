@@ -3,9 +3,10 @@ import { REST, Routes } from 'discord.js';
 import * as downloadCmd from './commands/download.js';
 import * as autoreelCmd from './commands/autoreel.js';
 import * as leaderboardCmd from './commands/leaderboard.js';
+import * as helpCmd from './commands/help.js';
 import { logger } from './utils/logger.js';
 
-export const commandModules = [downloadCmd, autoreelCmd, leaderboardCmd];
+export const commandModules = [downloadCmd, autoreelCmd, leaderboardCmd, helpCmd];
 
 export async function registerCommands() {
   const token = process.env.DISCORD_TOKEN;
