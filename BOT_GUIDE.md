@@ -122,6 +122,68 @@ npm run deploy
 
 ---
 
+## 7. Free Hosting on Bot-Hosting.net (`https://bot-hosting.net/`)
+
+You can host **HL-AUTO-IG** 24/7 for free on [Bot-Hosting.net](https://bot-hosting.net/).
+
+### Step 1: Create a Free Node.js Server
+1. Go to https://bot-hosting.net/ and log in with your Discord account.
+2. Claim your free starter/daily coins from the dashboard.
+3. Click **Create Server**, choose **Node.js** as the language/egg, and select the free plan (typically ~256 MB RAM / ~512 MB disk).
+
+### Step 2: Deploy the Code (GitHub or File Upload)
+- **Option A — GitHub Auto-Deploy (Recommended):**
+  1. Open your server panel → **Startup** tab.
+  2. Set **Git Repo Address** to:
+     `https://github.com/hansrajlabsofficial/HL-AUTO-IG`
+  3. Set **Branch** to `main` and enable **Auto Update** if desired.
+- **Option B — Manual Zip Upload:**
+  1. Zip the project files (`src/`, `package.json`, `package-lock.json`, `.env.example`) — **do NOT upload `node_modules/`**.
+  2. Open **Files** in the panel, upload the `.zip` into the **root directory**, and click **Unarchive / Extract**.
+
+### Step 3: Add `.env` and `cookies.txt`
+1. In the panel's **Files** tab, click **New File** and name it `.env` (or copy `.env.example` and rename it).
+2. Paste your credentials:
+   ```env
+   DISCORD_TOKEN=your_bot_token_here
+   CLIENT_ID=your_application_id_here
+   GUILD_ID=your_server_id_optional
+
+   AUTO_LINK_ENABLED=true
+   AUTO_DELETE_LINK=true
+   AUTO_REEL_ENABLED=true
+   AUTO_REEL_CHANNEL_ID=your_channel_id_here
+   CHECK_INTERVAL_SECONDS=60
+
+   INSTAGRAM_SESSION_ID=your_instagram_sessionid_here
+   ```
+3. *(Optional)* Copy `cookies.txt.example` to `cookies.txt` in the root folder and fill in your Netscape cookies.
+
+### Step 4: Configure the Startup Tab
+1. Open the **Startup** tab in your Bot-Hosting.net panel.
+2. Set **Main File / Startup File** to:
+   `src/index.js`
+3. Make sure **Node.js version** is set to **20** or **22** (Node 18+ required).
+4. Make sure `npm install` runs (Bot-Hosting installs `package.json` dependencies automatically on boot).
+
+### Step 5: `yt-dlp` & `ffmpeg` on Bot-Hosting.net (Important)
+Free Node.js containers on Bot-Hosting.net do not ship `yt-dlp` or `ffmpeg` globally:
+- **DP, Photos, Stories, and Highlights** already work via direct HTTP APIs using your `INSTAGRAM_SESSION_ID` / `cookies.txt`.
+- **Reels / Videos / YouTube / TikTok** require `yt-dlp` (and `ffmpeg` for merging separate video + audio streams):
+  1. Download the standalone Linux binary [`yt-dlp_linux`](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux) (no Python required).
+  2. In the **Files** tab, create a `bin/` folder in the root directory and upload `yt-dlp_linux` as `bin/yt-dlp` (right-click → **Permissions** → set `755` / executable).
+  3. Optionally upload a static Linux `ffmpeg` binary to `bin/ffmpeg` (`755`).
+  4. The bot automatically detects `./bin/yt-dlp` and `./bin/ffmpeg` (or custom `YTDLP_PATH` / `FFMPEG_PATH` in `.env`).
+
+### Step 6: Start & Check Console
+1. Go to the **Console** tab and click **Start**.
+2. Wait for `npm install` to finish and confirm you see:
+   - `Logged in as ...`
+   - `Registered 2 global slash command(s).`
+3. Keep an eye on RAM usage (~256 MB on the free tier) and keep Discord's 24 MB file cap in mind.
+
+---
+
 ## Credits & Links
 
 - **HL AUTO IG Owner:** VAGHELA HANSRAJ SINH

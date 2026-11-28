@@ -26,9 +26,9 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
 - **yt-dlp** installed and available in PATH (`yt-dlp --version`)
 - **ffmpeg** in PATH for merging video/audio streams or converting MP3 audio
 
-## Setup
+## Setup & Hosting
 
-See [BOT_GUIDE.md](./BOT_GUIDE.md) for the complete Discord Developer Portal & bot setup instructions.
+See [BOT_GUIDE.md](./BOT_GUIDE.md) for the complete Discord Developer Portal setup and the **free 24/7 hosting guide on [Bot-Hosting.net](https://bot-hosting.net/)**.
 
 1. Install dependencies:
    ```bash

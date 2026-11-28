@@ -14,6 +14,7 @@ import {
   fetchInstagram,
   ensureCookiesFile,
   getEnvCookieHeader,
+  getYtDlpBinary,
   DISCORD_MAX_FILE_BYTES,
   DEFAULT_USER_AGENT
 } from './mediaDownloadService.js';
@@ -158,7 +159,7 @@ export async function fetchRecentReels(sourceUrl) {
       }
       args.push(targetProfileUrl);
 
-      const proc = spawn('yt-dlp', args, { windowsHide: true });
+      const proc = spawn(getYtDlpBinary(), args, { windowsHide: true });
       let stdout = '';
 
       proc.stdout.on('data', (d) => { stdout += d; });

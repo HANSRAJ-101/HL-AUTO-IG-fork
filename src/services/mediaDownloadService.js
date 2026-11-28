@@ -15,6 +15,37 @@ export const DEFAULT_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36';
 
 /**
+ * Resolves yt-dlp executable path (supports YTDLP_PATH or local ./bin/yt-dlp for Linux containers like bot-hosting.net).
+ */
+export function getYtDlpBinary() {
+  const candidates = [
+    process.env.YTDLP_PATH,
+    path.resolve(process.cwd(), 'bin', 'yt-dlp'),
+    path.resolve(process.cwd(), 'bin', 'yt-dlp_linux'),
+    path.resolve(process.cwd(), 'yt-dlp'),
+    path.resolve(process.cwd(), 'yt-dlp_linux')
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return 'yt-dlp';
+}
+
+function getFfmpegLocation() {
+  const candidates = [
+    process.env.FFMPEG_PATH,
+    path.resolve(process.cwd(), 'bin', 'ffmpeg'),
+    path.resolve(process.cwd(), 'ffmpeg')
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+/**
  * Detects social media platform from URL.
  * @param {string} url
  * @returns {string|null}
@@ -165,7 +196,7 @@ async function probeMediaInfoYtDlp(url, cookieFile) {
     if (cookieFile) args.push('--cookies', cookieFile);
     args.push(url);
 
-    const proc = spawn('yt-dlp', args, { windowsHide: true });
+    const proc = spawn(getYtDlpBinary(), args, { windowsHide: true });
     let stdout = '';
     const timer = setTimeout(() => {
       try { proc.kill(); } catch (_) {}
@@ -225,11 +256,16 @@ export async function downloadMediaYtDlp(url, type = 'video', quality = 'best') 
     args.push('--cookies', cookieFile);
   }
 
+  const ffmpegLoc = getFfmpegLocation();
+  if (ffmpegLoc) {
+    args.push('--ffmpeg-location', ffmpegLoc);
+  }
+
   args.push(url);
 
   try {
     const runResult = await new Promise((resolve) => {
-      const proc = spawn('yt-dlp', args, { windowsHide: true });
+      const proc = spawn(getYtDlpBinary(), args, { windowsHide: true });
       let stderr = '';
       let stdout = '';
 
