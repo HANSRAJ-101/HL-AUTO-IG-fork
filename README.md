@@ -82,7 +82,7 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
 If you find **HL-AUTO-IG** useful:
 - Give this repository a **⭐ Star** on GitHub: https://github.com/hansrajlabsofficial/HL-AUTO-IG
 - **Fork** the repo to customize or host your own instance: https://github.com/hansrajlabsofficial/HL-AUTO-IG/fork
-- Need help or support? Join our **Discord Server**: https://discord.gg/NVFeE5ygF2
+- **Need setup help, have suggestions, or anything else?** Come to our **Discord** and join my **VC** — let's talk! **Available 24/7:** https://discord.gg/NVFeE5ygF2
 
 ---
 

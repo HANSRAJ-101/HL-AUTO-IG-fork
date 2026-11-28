@@ -64,7 +64,7 @@ export const execute = async (interaction) => {
           'If you find **HL-AUTO-IG** useful:\n' +
           `• Give this repository a **⭐ Star** on GitHub: ${GITHUB_URL}\n` +
           `• **Fork** the repo to customize or host your own instance: ${FORK_URL}\n` +
-          `• Need help or support? Join our **Discord Server**: ${DISCORD_URL}`,
+          `• **Need setup help or have suggestions?** Come to our **Discord** and join my **VC** — let's talk! **Available 24/7:** ${DISCORD_URL}`,
         inline: false
       }
     )
