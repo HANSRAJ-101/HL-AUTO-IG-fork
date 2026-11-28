@@ -31,6 +31,16 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
 - **`/autoreel check` | `status` | `stop`** — Manually trigger a scan, check status, or pause monitoring.
 - **Zero-Database Setup** — Persists settings locally in `data/guilds.json`.
 
+## 📸 Screenshots
+
+### Automatic Link Download & Real Video Upload
+<img src="./assets/screenshots/auto-download-demo.jpg" alt="Automatic Reel Download Demo" width="100%" />
+
+### `/download` Command Options
+| Media Types | Platforms | Quality | Output Format |
+| :---: | :---: | :---: | :---: |
+| <img src="./assets/screenshots/download-types.png" alt="Media Types" width="200" /> | <img src="./assets/screenshots/download-platforms.png" alt="Platforms" width="200" /> | <img src="./assets/screenshots/download-quality.png" alt="Quality" width="200" /> | <img src="./assets/screenshots/download-format.png" alt="Format" width="200" /> |
+
 ## Prerequisites
 
 - **Node.js** 18+
