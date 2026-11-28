@@ -1,5 +1,6 @@
 import { AttachmentBuilder, PermissionsBitField } from 'discord.js';
 import { downloadMedia, buildMediaResponse } from './mediaDownloadService.js';
+import { awardReelSharePoints } from './reelsLeaderboardService.js';
 import { getGuildConfig } from '../utils/configStore.js';
 import { logger } from '../utils/logger.js';
 
@@ -145,6 +146,10 @@ export async function handleAutoLinkMessage(message) {
       }
 
       logger.info(`[AutoLink] Downloaded & uploaded ${rawUrl} for ${message.author.tag} in ${message.channelId}`);
+
+      if (message.guildId) {
+        awardReelSharePoints(message.author.id, message.guildId, message.channel, message.client, rawUrl).catch(() => {});
+      }
     } catch (err) {
       logger.error(`[AutoLink] Error handling ${rawUrl}: ${err.message}`);
       if (statusMsg) {

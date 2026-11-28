@@ -2,9 +2,10 @@ import 'dotenv/config';
 import { REST, Routes } from 'discord.js';
 import * as downloadCmd from './commands/download.js';
 import * as autoreelCmd from './commands/autoreel.js';
+import * as leaderboardCmd from './commands/leaderboard.js';
 import { logger } from './utils/logger.js';
 
-export const commandModules = [downloadCmd, autoreelCmd];
+export const commandModules = [downloadCmd, autoreelCmd, leaderboardCmd];
 
 export async function registerCommands() {
   const token = process.env.DISCORD_TOKEN;

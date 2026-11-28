@@ -120,6 +120,12 @@ npm run deploy
 ### On-Demand Media Download (`/download`)
 - `/download type:<Video|Reels|Story|Highlights|Photo|Audio|DP> platform:<Auto Detect|...> url:<link>` — Downloads media from Instagram, YouTube, TikTok, Twitter/X, Facebook, Pinterest, or Threads and posts the real file directly in chat (`👤 Requested by: @you`).
 
+### Top 10 Reels Leaderboard (`/leaderboard`)
+- `/leaderboard top` — Displays the server's **Top 10 Reels Sharers Leaderboard** (1 point per shared reel/media; optional `announce:true` for `@everyone`).
+- `/leaderboard rank` — Shows your (or another member's) rank, points, and tier (`Newcomer 🌱` → `Reel Scout 🎬` → `Clip Curator 🎞️` → `Trend Hunter 🔥` → `Viral Master ⚡` → `Reel Legend 👑`).
+- `/leaderboard setup` — Posts a live auto-updating Top 10 Leaderboard in a channel.
+- `/leaderboard reset` — Resets server leaderboard points.
+
 ---
 
 ## 7. Free Hosting on Bot-Hosting.net (`https://bot-hosting.net/`)

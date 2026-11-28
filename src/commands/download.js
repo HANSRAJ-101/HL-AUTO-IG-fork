@@ -6,6 +6,7 @@ import {
   InteractionContextType
 } from 'discord.js';
 import { downloadMedia, buildMediaResponse, detectPlatform } from '../services/mediaDownloadService.js';
+import { awardReelSharePoints } from '../services/reelsLeaderboardService.js';
 import { BOT_LOGO_URL, COPYRIGHT_FOOTER } from '../utils/branding.js';
 import { logger } from '../utils/logger.js';
 
@@ -178,6 +179,10 @@ export const execute = async (interaction) => {
           logger.error(`[Download] Direct channel delivery failed: ${chErr.message}`)
         );
       }
+    }
+
+    if (interaction.guildId && interaction.user) {
+      awardReelSharePoints(interaction.user.id, interaction.guildId, interaction.channel, interaction.client, url).catch(() => {});
     }
   } catch (err) {
     logger.error(`[Download] Execution error: ${err.message}`);

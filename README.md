@@ -29,7 +29,8 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
 - **`/download`** — Works in Servers and DMs. Downloads real Videos, Reels, Stories, Highlights, Photos, Audio, or Profile Pictures (DP) from Instagram, YouTube, TikTok, Twitter/X, Facebook, Pinterest, and Threads, posting the actual media file inline in Discord.
 - **`/autoreel setup`** — Works in Servers and DMs. Sets an Instagram profile or reel URL (and optional server channel) to automatically download and post new reels as playable videos.
 - **`/autoreel check` | `status` | `stop`** — Manually trigger a scan, check status, or pause monitoring.
-- **Zero-Database Setup** — Persists settings locally in `data/guilds.json`.
+- **`/leaderboard top` | `rank` | `setup` | `reset`** — Top 10 Reels Sharers Leaderboard (1 point per shared reel, level-up tiers, and live auto-updating channel board).
+- **Zero-Database Setup** — Persists settings locally in `data/guilds.json` and `data/leaderboard.json`.
 
 ## 📸 Screenshots
 
