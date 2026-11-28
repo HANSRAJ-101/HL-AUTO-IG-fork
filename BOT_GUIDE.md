@@ -77,7 +77,7 @@ Complete setup and usage guide for **HL Auto IG** — automatic Instagram link d
 - `INSTAGRAM_SESSION_ID` — Recommended so `yt-dlp` can download Instagram reels reliably without login walls:
   1. Open [instagram.com](https://www.instagram.com) in Chrome/Edge (logged into a secondary/test account).
   2. Press `F12` → **Application** → **Cookies** → `https://www.instagram.com`.
-  3. Copy the **`sessionid`** cookie value into `.env` (the bot generates `cookies.txt` automatically).
+  3. Copy the **`sessionid`** cookie value into `.env` (the bot generates `cookies.txt` automatically), or copy `cookies.txt.example` to `cookies.txt` and fill in your Netscape cookie values.
 
 ---
 

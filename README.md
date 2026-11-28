@@ -40,7 +40,7 @@ See [BOT_GUIDE.md](./BOT_GUIDE.md) for the complete Discord Developer Portal & b
    cp .env.example .env
    ```
    Fill in `DISCORD_TOKEN` and `CLIENT_ID`.
-   *(Optional)* Add `INSTAGRAM_SESSION_ID` or `INSTAGRAM_COOKIE` (or place a Netscape `cookies.txt` in the project root) for authenticated downloads, Stories, and Highlights.
+   *(Optional)* Add `INSTAGRAM_SESSION_ID` or `INSTAGRAM_COOKIE` in `.env`, or copy `cookies.txt.example` to `cookies.txt` with your cookies for authenticated downloads, Stories, and Highlights.
 
 3. Start the bot:
    ```bash

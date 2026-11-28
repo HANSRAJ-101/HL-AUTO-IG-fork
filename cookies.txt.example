@@ -1,0 +1,15 @@
+# Netscape HTTP Cookie File
+# Demo template for HL-AUTO-IG — copy this file to `cookies.txt` and replace the placeholder values.
+# NEVER commit your real `cookies.txt` to a public repository!
+#
+# Tip: You can also export cookies from Chrome/Edge using a "Get cookies.txt LOCALLY" extension,
+# or simply set INSTAGRAM_SESSION_ID in `.env` and let the bot generate `cookies.txt` automatically.
+#
+# Tab-separated fields:
+# domain	include_subdomains	path	secure	expires_unix	name	value
+
+.instagram.com	TRUE	/	TRUE	1893456000	csrftoken	YOUR_CSRF_TOKEN_HERE
+.instagram.com	TRUE	/	TRUE	1893456000	ds_user_id	YOUR_INSTAGRAM_USER_ID_HERE
+.instagram.com	TRUE	/	TRUE	1893456000	mid	YOUR_MID_COOKIE_HERE
+.instagram.com	TRUE	/	TRUE	1893456000	ig_did	YOUR_IG_DID_HERE
+.instagram.com	TRUE	/	TRUE	1893456000	sessionid	YOUR_INSTAGRAM_SESSION_ID_HERE
