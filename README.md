@@ -36,6 +36,9 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
 ### Automatic Link Download & Real Video Upload
 <img src="./assets/screenshots/auto-download-demo.jpg" alt="Automatic Reel Download Demo" width="100%" />
 
+### DM `/download` Demo (DP, Highlights Video & MP3 Audio)
+<img src="./assets/screenshots/dm-download-demo.jpg" alt="DM Download Demo" width="360" />
+
 ### `/download` Command Options
 | Media Types | Platforms | Quality | Output Format |
 | :---: | :---: | :---: | :---: |
