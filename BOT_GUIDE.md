@@ -124,7 +124,7 @@ npm run deploy
 
 ## 7. Free Hosting on Bot-Hosting.net (`https://bot-hosting.net/`)
 
-You can host **HL-AUTO-IG** 24/7 for free on [Bot-Hosting.net](https://bot-hosting.net/).
+See the dedicated step-by-step fork & deployment guide: **[BOT_HOSTING_GUIDE.md](./BOT_HOSTING_GUIDE.md)**.
 
 ### Step 1: Create a Free Node.js Server
 1. Go to https://bot-hosting.net/ and log in with your Discord account.

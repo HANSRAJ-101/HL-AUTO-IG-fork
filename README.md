@@ -28,7 +28,8 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
 
 ## Setup & Hosting
 
-See [BOT_GUIDE.md](./BOT_GUIDE.md) for the complete Discord Developer Portal setup and the **free 24/7 hosting guide on [Bot-Hosting.net](https://bot-hosting.net/)**.
+- **Discord Bot Setup:** [BOT_GUIDE.md](./BOT_GUIDE.md)
+- **Free 24/7 Hosting (Fork & Deploy on Bot-Hosting.net):** [BOT_HOSTING_GUIDE.md](./BOT_HOSTING_GUIDE.md)
 
 1. Install dependencies:
    ```bash
