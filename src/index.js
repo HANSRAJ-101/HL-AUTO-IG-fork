@@ -1,0 +1,93 @@
+import 'dotenv/config';
+import { Client, Collection, Events, GatewayIntentBits, MessageFlags, Partials } from 'discord.js';
+import { commandModules, registerCommands } from './deploy-commands.js';
+import { startAutoReelMonitor, stopAutoReelMonitor } from './services/autoReelService.js';
+import { handleAutoLinkMessage } from './services/autoLinkService.js';
+import { logger } from './utils/logger.js';
+
+if (!process.env.DISCORD_TOKEN) {
+  logger.error('Missing DISCORD_TOKEN in .env file. Copy .env.example to .env and fill in your credentials.');
+  process.exit(1);
+}
+
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.DirectMessages,
+    GatewayIntentBits.MessageContent
+  ],
+  partials: [Partials.Channel]
+});
+
+client.commands = new Collection();
+for (const cmd of commandModules) {
+  client.commands.set(cmd.data.name, cmd);
+}
+
+client.once(Events.ClientReady, async (readyClient) => {
+  logger.info(`Logged in as ${readyClient.user.tag} (${readyClient.user.id})`);
+
+  if (process.env.CLIENT_ID) {
+    try {
+      await registerCommands();
+    } catch (err) {
+      logger.warn(`[Startup] Auto-registering slash commands failed: ${err.message}`);
+    }
+  } else {
+    logger.warn('[Startup] CLIENT_ID not set in .env; skipping automatic slash command registration.');
+  }
+
+  startAutoReelMonitor(readyClient);
+});
+
+client.on(Events.MessageCreate, async (message) => {
+  try {
+    await handleAutoLinkMessage(message);
+  } catch (err) {
+    logger.error(`[MessageCreate] Auto-link error: ${err.message}`);
+  }
+});
+
+client.on(Events.InteractionCreate, async (interaction) => {
+  if (!interaction.isChatInputCommand()) return;
+
+  const command = client.commands.get(interaction.commandName);
+  if (!command) return;
+
+  try {
+    await command.execute(interaction);
+  } catch (err) {
+    logger.error(`[Interaction] Error executing /${interaction.commandName}: ${err.message}`);
+    const payload = {
+      content: '❌ Something went wrong while running this command.',
+      flags: MessageFlags.Ephemeral
+    };
+    if (interaction.replied || interaction.deferred) {
+      await interaction.followUp(payload).catch(() => {});
+    } else {
+      await interaction.reply(payload).catch(() => {});
+    }
+  }
+});
+
+const shutdown = () => {
+  logger.info('Shutting down bot...');
+  stopAutoReelMonitor();
+  client.destroy();
+  process.exit(0);
+};
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
+
+client.login(process.env.DISCORD_TOKEN).catch((err) => {
+  if (/disallowed intents/i.test(err.message)) {
+    logger.error(
+      'Disallowed Intents! Enable "Message Content Intent" in Discord Developer Portal -> Bot -> Privileged Gateway Intents.'
+    );
+  } else {
+    logger.error(`Failed to login to Discord: ${err.message}`);
+  }
+  process.exit(1);
+});
