@@ -4,6 +4,12 @@
   "description": "Simple Discord bot for automatic real Instagram Reel download & posting plus /download slash command.",
   "main": "src/index.js",
   "type": "module",
+  "author": "VAGHELA HANSRAJ SINH (HL-Hansraj-Labs)",
+  "homepage": "https://github.com/hansrajlabsofficial/HL-AUTO-IG#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hansrajlabsofficial/HL-AUTO-IG.git"
+  },
   "scripts": {
     "start": "node src/index.js",
     "deploy": "node src/deploy-commands.js",

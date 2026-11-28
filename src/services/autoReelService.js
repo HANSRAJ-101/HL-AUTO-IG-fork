@@ -20,7 +20,7 @@ import {
 import { logger } from '../utils/logger.js';
 
 const CHECK_INTERVAL_MS = Math.max(15, Number(process.env.CHECK_INTERVAL_SECONDS || 60)) * 1000;
-const BRAND_FOOTER = 'HL Auto IG • Real Auto-Reel Post';
+const BRAND_FOOTER = '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.';
 
 let monitorIntervalId = null;
 const isScanningMap = new Map();

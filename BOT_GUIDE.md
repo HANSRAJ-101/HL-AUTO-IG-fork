@@ -119,3 +119,13 @@ npm run deploy
 
 ### On-Demand Media Download (`/download`)
 - `/download type:<Video|Reels|Story|Highlights|Photo|Audio|DP> platform:<Auto Detect|...> url:<link>` — Downloads media from Instagram, YouTube, TikTok, Twitter/X, Facebook, Pinterest, or Threads and posts the real file directly in chat (`👤 Requested by: @you`).
+
+---
+
+## Credits & Links
+
+- **HL AUTO IG Owner:** VAGHELA HANSRAJ SINH
+- **GitHub:** https://github.com/hansrajlabsofficial/HL-AUTO-IG
+- **Discord:** https://discord.gg/NVFeE5ygF2
+
+© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.

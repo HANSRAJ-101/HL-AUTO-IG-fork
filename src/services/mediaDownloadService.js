@@ -660,7 +660,9 @@ export function buildMediaResponse(result, originalUrl, user) {
         : `Media extracted successfully.`
     )
     .setFooter({
-      text: user ? `Requested by ${user.tag || user.username}` : 'HL Auto IG Bot'
+      text: user
+        ? `Requested by ${user.tag || user.username} • © 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.`
+        : '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.'
     })
     .setTimestamp();
 

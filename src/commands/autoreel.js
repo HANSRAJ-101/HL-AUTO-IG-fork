@@ -94,6 +94,7 @@ export const execute = async (interaction) => {
         { name: '🔗 Source', value: config.autoReelLink, inline: false },
         { name: '📡 Initial Scan', value: scanResult.message, inline: false }
       )
+      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' })
       .setTimestamp();
 
     return interaction.editReply({ embeds: [embed] });
@@ -130,6 +131,7 @@ export const execute = async (interaction) => {
           inline: true
         }
       )
+      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' })
       .setTimestamp();
 
     return interaction.reply({ embeds: [embed], ephemeral: true });

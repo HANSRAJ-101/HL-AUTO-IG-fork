@@ -119,7 +119,7 @@ export const execute = async (interaction) => {
       .setColor(0xFF0055)
       .setTitle('❌ Invalid URL')
       .setDescription('Please provide a valid HTTP or HTTPS media link or profile!\nExample: `https://www.instagram.com/reel/...`')
-      .setFooter({ text: 'HL Auto IG Bot' });
+      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' });
 
     return sendSafeReply(interaction, { embeds: [errorEmbed] }).catch(() => {});
   }
@@ -143,7 +143,7 @@ export const execute = async (interaction) => {
           `• Make sure the post or account is **public** (or configure cookies).\n` +
           `• Check if the URL is correct and not expired.`
         )
-        .setFooter({ text: 'HL Auto IG Bot' });
+        .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' });
 
       return sendSafeReply(interaction, { embeds: [failEmbed] }).catch(() => {});
     }
@@ -182,7 +182,7 @@ export const execute = async (interaction) => {
       .setColor(0xFF0000)
       .setTitle('❌ Download Failed')
       .setDescription('Could not download this media. Please ensure the link is valid and public, then try again.')
-      .setFooter({ text: 'HL Auto IG Bot' });
+      .setFooter({ text: '© 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.' });
 
     await sendSafeReply(interaction, { embeds: [errEmbed] }).catch(() => {});
   }
