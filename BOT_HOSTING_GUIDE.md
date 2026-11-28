@@ -76,6 +76,7 @@ You do **not** need to edit any code inside `src/`. Only configure these files f
 
 - **HL AUTO IG Owner:** VAGHELA HANSRAJ SINH
 - **GitHub:** https://github.com/hansrajlabsofficial/HL-AUTO-IG
+- **Instagram (HL-Hansraj-Labs):** https://www.instagram.com/hlhansrajlabs/?hl=en
 - **Discord:** https://discord.gg/NVFeE5ygF2
 
 © 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.

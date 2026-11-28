@@ -197,6 +197,7 @@ Free Node.js containers on Bot-Hosting.net do not ship `yt-dlp` or `ffmpeg` glob
 
 - **HL AUTO IG Owner:** VAGHELA HANSRAJ SINH
 - **GitHub:** https://github.com/hansrajlabsofficial/HL-AUTO-IG
+- **Instagram (HL-Hansraj-Labs):** https://www.instagram.com/hlhansrajlabs/?hl=en
 - **Discord:** https://discord.gg/NVFeE5ygF2
 
 © 2026 | Developed by HL-Hansraj-Labs | All Rights Reserved.

@@ -6,6 +6,7 @@
   <p>
     <strong>Owner:</strong> VAGHELA HANSRAJ SINH &nbsp;|&nbsp;
     <a href="https://github.com/hansrajlabsofficial/HL-AUTO-IG">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://www.instagram.com/hlhansrajlabs/?hl=en">Instagram</a> &nbsp;|&nbsp;
     <a href="https://discord.gg/NVFeE5ygF2">Discord</a>
   </p>
   <p>
@@ -14,6 +15,9 @@
     </a>
     <a href="https://github.com/hansrajlabsofficial/HL-AUTO-IG/network/members">
       <img src="https://img.shields.io/github/forks/hansrajlabsofficial/HL-AUTO-IG?style=for-the-badge&logo=github&color=5865F2" alt="GitHub Forks" />
+    </a>
+    <a href="https://www.instagram.com/hlhansrajlabs/?hl=en">
+      <img src="https://img.shields.io/badge/Instagram-%40hlhansrajlabs-E1306C?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram HL-Hansraj-Labs" />
     </a>
     <a href="https://discord.gg/NVFeE5ygF2">
       <img src="https://img.shields.io/badge/Support-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord Support" />
@@ -82,6 +86,7 @@ A simple, lightweight Discord.js v14 bot that automatically downloads & uploads 
 If you find **HL-AUTO-IG** useful:
 - Give this repository a **⭐ Star** on GitHub: https://github.com/hansrajlabsofficial/HL-AUTO-IG
 - **Fork** the repo to customize or host your own instance: https://github.com/hansrajlabsofficial/HL-AUTO-IG/fork
+- **Official Instagram Page (HL-Hansraj-Labs):** https://www.instagram.com/hlhansrajlabs/?hl=en
 - **Need setup help, have suggestions, or anything else?** Come to our **Discord** and join my **VC** — let's talk! **Available 24/7:** https://discord.gg/NVFeE5ygF2
 
 ---

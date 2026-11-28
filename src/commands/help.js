@@ -12,6 +12,7 @@ import { BOT_LOGO_URL, BOT_BANNER_URL, COPYRIGHT_FOOTER } from '../utils/brandin
 const GITHUB_URL = 'https://github.com/hansrajlabsofficial/HL-AUTO-IG';
 const FORK_URL = 'https://github.com/hansrajlabsofficial/HL-AUTO-IG/fork';
 const DISCORD_URL = 'https://discord.gg/NVFeE5ygF2';
+const INSTAGRAM_URL = 'https://www.instagram.com/hlhansrajlabs/?hl=en';
 
 export const data = new SlashCommandBuilder()
   .setName('help')
@@ -64,6 +65,7 @@ export const execute = async (interaction) => {
           'If you find **HL-AUTO-IG** useful:\n' +
           `• Give this repository a **⭐ Star** on GitHub: ${GITHUB_URL}\n` +
           `• **Fork** the repo to customize or host your own instance: ${FORK_URL}\n` +
+          `• **Official Instagram (HL-Hansraj-Labs):** ${INSTAGRAM_URL}\n` +
           `• **Need setup help or have suggestions?** Come to our **Discord** and join my **VC** — let's talk! **Available 24/7:** ${DISCORD_URL}`,
         inline: false
       }
@@ -80,6 +82,10 @@ export const execute = async (interaction) => {
       .setLabel('🍴 Fork Repo')
       .setStyle(ButtonStyle.Link)
       .setURL(FORK_URL),
+    new ButtonBuilder()
+      .setLabel('📸 Instagram')
+      .setStyle(ButtonStyle.Link)
+      .setURL(INSTAGRAM_URL),
     new ButtonBuilder()
       .setLabel('💬 Support Discord')
       .setStyle(ButtonStyle.Link)
