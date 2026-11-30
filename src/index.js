@@ -83,6 +83,18 @@ const shutdown = () => {
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
+process.on('unhandledRejection', (err) => {
+  logger.error(`[Process] Unhandled rejection: ${err?.stack || err?.message || err}`);
+});
+
+process.on('uncaughtException', (err) => {
+  logger.error(`[Process] Uncaught exception: ${err?.stack || err?.message || err}`);
+});
+
+client.on(Events.Error, (err) => {
+  logger.error(`[Discord] Client error: ${err?.message || err}`);
+});
+
 client.login(process.env.DISCORD_TOKEN).catch((err) => {
   if (/disallowed intents/i.test(err.message)) {
     logger.error(
