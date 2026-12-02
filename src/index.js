@@ -1,5 +1,13 @@
 import 'dotenv/config';
-import { Client, Collection, Events, GatewayIntentBits, MessageFlags, Partials } from 'discord.js';
+import {
+  Client,
+  Collection,
+  Events,
+  GatewayIntentBits,
+  MessageFlags,
+  Options,
+  Partials
+} from 'discord.js';
 import { commandModules, registerCommands } from './deploy-commands.js';
 import { startAutoReelMonitor, stopAutoReelMonitor } from './services/autoReelService.js';
 import { handleAutoLinkMessage } from './services/autoLinkService.js';
@@ -18,7 +26,27 @@ const client = new Client({
     GatewayIntentBits.DirectMessages,
     GatewayIntentBits.MessageContent
   ],
-  partials: [Partials.Channel]
+  partials: [Partials.Channel],
+  makeCache: Options.cacheWithLimits({
+    ...Options.DefaultMakeCacheSettings,
+    ReactionManager: 0,
+    GuildMemberManager: 10,
+    MessageManager: 15,
+    UserManager: 25,
+    ThreadManager: 0,
+    ThreadMemberManager: 0,
+    PresenceManager: 0,
+    VoiceStateManager: 0,
+    StageInstanceManager: 0,
+    GuildEmojiManager: 0,
+    GuildStickerManager: 0,
+    GuildScheduledEventManager: 0,
+    AutoModerationRuleManager: 0
+  }),
+  sweepers: {
+    ...Options.DefaultSweeperSettings,
+    messages: { interval: 300, lifetime: 600 }
+  }
 });
 
 client.commands = new Collection();
@@ -27,7 +55,8 @@ for (const cmd of commandModules) {
 }
 
 client.once(Events.ClientReady, async (readyClient) => {
-  logger.info(`Logged in as ${readyClient.user.tag} (${readyClient.user.id})`);
+  const rssMb = Math.round(process.memoryUsage().rss / 1024 / 1024);
+  logger.info(`Logged in as ${readyClient.user.tag} (${readyClient.user.id}) [RAM: ${rssMb} MB]`);
 
   if (process.env.CLIENT_ID) {
     try {
@@ -39,8 +68,11 @@ client.once(Events.ClientReady, async (readyClient) => {
     logger.warn('[Startup] CLIENT_ID not set in .env; skipping automatic slash command registration.');
   }
 
-  startAutoReelMonitor(readyClient);
-  initLeaderboardFromEnv(readyClient).catch(() => {});
+  // Stagger background tasks slightly to avoid startup RAM spikes on 256MB containers
+  setTimeout(() => {
+    startAutoReelMonitor(readyClient);
+    initLeaderboardFromEnv(readyClient).catch(() => {});
+  }, 2500);
 });
 
 client.on(Events.MessageCreate, async (message) => {

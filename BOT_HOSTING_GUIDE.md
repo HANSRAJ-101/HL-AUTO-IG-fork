@@ -60,6 +60,7 @@ You do **not** need to edit any code inside `src/`. Only configure these files f
    CHECK_INTERVAL_SECONDS=60
 
    INSTAGRAM_SESSION_ID=your_instagram_sessionid_here
+   NODE_OPTIONS=--max-old-space-size=160
    ```
    > **Important:** Leave `AUTO_REEL_LINK` blank unless you want to monitor a specific Instagram profile URL (never set `AUTO_REEL_LINK=true`).
 3. *(Optional)* Upload or create `cookies.txt` using [cookies.txt.example](./cookies.txt.example) as a template.

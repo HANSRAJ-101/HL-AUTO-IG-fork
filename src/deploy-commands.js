@@ -26,8 +26,12 @@ export async function registerCommands() {
 
   // Clear any legacy guild-scoped commands so they don't appear twice alongside global commands
   if (guildId) {
-    await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: [] });
-    logger.info(`[Commands] Cleared duplicate guild-scoped commands on ${guildId}.`);
+    try {
+      await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: [] });
+      logger.info(`[Commands] Cleared duplicate guild-scoped commands on ${guildId}.`);
+    } catch (err) {
+      logger.debug(`[Commands] Guild cleanup skipped for ${guildId}: ${err.message}`);
+    }
   }
 }
 

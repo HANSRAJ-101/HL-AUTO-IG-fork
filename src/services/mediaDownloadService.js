@@ -356,35 +356,69 @@ export async function downloadMediaYtDlp(url, type = 'video', quality = 'best') 
 }
 
 /**
- * Downloads a binary media URL (image/video) into a Buffer.
+ * Streams a binary media URL into a Buffer, aborting early if size exceeds DISCORD_MAX_FILE_BYTES (24MB)
+ * to keep memory low on 256MB hosting containers.
  */
 async function downloadBufferFromUrl(mediaUrl, defaultExt = 'jpg', type = 'photo') {
+  const controller = new AbortController();
   const res = await axios.get(mediaUrl, {
-    responseType: 'arraybuffer',
+    responseType: 'stream',
     headers: { 'User-Agent': DEFAULT_USER_AGENT },
     timeout: 30000,
-    maxContentLength: 30 * 1024 * 1024
+    signal: controller.signal
   });
 
-  const buffer = Buffer.from(res.data);
-  if (buffer.length > DISCORD_MAX_FILE_BYTES) {
+  const contentLen = Number(res.headers['content-length'] || 0);
+  if (contentLen > DISCORD_MAX_FILE_BYTES) {
+    controller.abort();
     return {
       success: true,
       type,
       tooLarge: true,
       mediaUrl,
-      fileSize: buffer.length
+      fileSize: contentLen
     };
   }
 
-  return {
-    success: true,
-    type,
-    tooLarge: false,
-    buffer,
-    fileSize: buffer.length,
-    filename: `media_${Date.now()}.${defaultExt}`
-  };
+  const chunks = [];
+  let totalBytes = 0;
+
+  return await new Promise((resolve, reject) => {
+    res.data.on('data', (chunk) => {
+      totalBytes += chunk.length;
+      if (totalBytes > DISCORD_MAX_FILE_BYTES) {
+        controller.abort();
+        res.data.destroy();
+        resolve({
+          success: true,
+          type,
+          tooLarge: true,
+          mediaUrl,
+          fileSize: totalBytes
+        });
+        return;
+      }
+      chunks.push(chunk);
+    });
+
+    res.data.on('end', () => {
+      if (totalBytes > DISCORD_MAX_FILE_BYTES) return;
+      const buffer = Buffer.concat(chunks, totalBytes);
+      resolve({
+        success: true,
+        type,
+        tooLarge: false,
+        buffer,
+        fileSize: buffer.length,
+        filename: `media_${Date.now()}.${defaultExt}`
+      });
+    });
+
+    res.data.on('error', (err) => {
+      if (controller.signal.aborted) return;
+      reject(err);
+    });
+  });
 }
 
 const IG_MOBILE_UA =

@@ -11,7 +11,7 @@
     "url": "https://github.com/hansrajlabsofficial/HL-AUTO-IG.git"
   },
   "scripts": {
-    "start": "node src/index.js",
+    "start": "node --max-old-space-size=160 src/index.js",
     "deploy": "node src/deploy-commands.js",
     "check": "node --check src/index.js"
   },
