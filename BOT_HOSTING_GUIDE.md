@@ -55,19 +55,21 @@ You do **not** need to edit any code inside `src/`. Only configure these files f
    AUTO_DELETE_LINK=true
    AUTO_REEL_ENABLED=true
    AUTO_REEL_CHANNEL_ID=your_channel_id_here
+   LEADERBOARD_CHANNEL_ID=your_channel_id_here
    AUTO_REEL_LINK=
    CHECK_INTERVAL_SECONDS=60
 
    INSTAGRAM_SESSION_ID=your_instagram_sessionid_here
    ```
+   > **Important:** Leave `AUTO_REEL_LINK` blank unless you want to monitor a specific Instagram profile URL (never set `AUTO_REEL_LINK=true`).
 3. *(Optional)* Upload or create `cookies.txt` using [cookies.txt.example](./cookies.txt.example) as a template.
-4. *(For Reels/Videos on Bot-Hosting.net)* Create a `bin` folder in **Files**, upload [`yt-dlp_linux`](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux) as `bin/yt-dlp`, right-click → **Permissions** → set `755`. (Do the same for `bin/ffmpeg` if needed.)
+4. **No `yt-dlp` needed for Instagram:** Instagram Reels, Videos, Photos, Stories, Highlights, and DPs download natively in Node.js using `INSTAGRAM_SESSION_ID` / `cookies.txt`. *(Only needed for YouTube/TikTok/MP3 audio: upload [`yt-dlp_linux`](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux) as `bin/yt-dlp` with `755` permissions.)*
 
 ### Step 4: Start & Verify
 1. Go to the **Console** tab and click **Start**.
 2. Confirm dependencies install (`npm install`) and you see:
    - `Logged in as <BotName>#...`
-   - `Registered 2 global slash command(s).`
+   - `Registered 4 global slash command(s).`
 3. Make sure your bot has **Message Content Intent** enabled in the [Discord Developer Portal](https://discord.com/developers/applications) and **Manage Messages** + **Attach Files** permissions in your Discord channel.
 
 ---

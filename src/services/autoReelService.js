@@ -199,10 +199,38 @@ export async function fetchRecentReels(sourceUrl) {
 
   if (results.length > 0) return results;
 
-  // Strategy 2: Instagram web_profile_info API fallback
+  // Strategy 2: Instagram mobile username feed + web_profile_info API fallback (works without yt-dlp)
   if (username) {
+    const cookieHeader = getEnvCookieHeader();
+    if (cookieHeader) {
+      try {
+        const mobRes = await axios.get(
+          `https://i.instagram.com/api/v1/feed/user/${encodeURIComponent(username)}/username/?count=10`,
+          {
+            headers: {
+              'User-Agent':
+                'Instagram 269.0.0.18.75 Android (33/13; 480dpi; 1080x2400; samsung; SM-G991B; o1s; exynos2100; en_US; 443292437)',
+              'X-IG-App-ID': '936619743392459',
+              'X-ASBD-ID': '129477',
+              'Cookie': cookieHeader
+            },
+            timeout: 10000
+          }
+        );
+        const items = mobRes.data?.items || [];
+        for (const item of items) {
+          if (item?.code && (item?.media_type === 2 || item?.video_versions?.length)) {
+            addReel(item.code, item.caption?.text || '', username);
+          }
+          if (results.length >= 5) break;
+        }
+        if (results.length > 0) return results;
+      } catch (err) {
+        logger.debug(`[AutoReel] mobile feed fallback notice: ${err.message}`);
+      }
+    }
+
     try {
-      const cookieHeader = getEnvCookieHeader();
       const headers = {
         'User-Agent': DEFAULT_USER_AGENT,
         'X-IG-App-ID': '936619743392459',
@@ -443,6 +471,10 @@ export async function autoConfigureReelFromEnv(client) {
     const envEnabled = rawStatus !== undefined ? String(rawStatus).toLowerCase() !== 'false' : true;
 
     if (!envLink || !envChannelRaw || !client?.guilds) return;
+    if (/^(true|false|null|undefined)$/i.test(envLink)) {
+      logger.warn(`[AutoReel] Ignoring invalid AUTO_REEL_LINK="${envLink}". Set it to an Instagram profile/reel URL or leave it blank.`);
+      return;
+    }
 
     for (const [guildId, guild] of client.guilds.cache) {
       let targetChannelId = null;

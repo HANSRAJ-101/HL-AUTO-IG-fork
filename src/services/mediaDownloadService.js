@@ -97,7 +97,12 @@ export function ensureCookiesFile(csrfToken = null, midToken = null) {
           }
         }
       } else {
-        cookiePairs.push(['sessionid', decodeURIComponent(envSession)]);
+        const decoded = decodeURIComponent(envSession);
+        const uidMatch = decoded.match(/^(\d+)/);
+        if (uidMatch) {
+          cookiePairs.push(['ds_user_id', uidMatch[1]]);
+        }
+        cookiePairs.push(['sessionid', decoded]);
       }
     }
 
@@ -156,7 +161,10 @@ export function getEnvCookieHeader() {
   const envSession = (process.env.INSTAGRAM_SESSION_ID || '').trim();
   if (envSession) {
     if (envSession.includes('=')) return envSession;
-    return `sessionid=${decodeURIComponent(envSession)}`;
+    const uidMatch = envSession.match(/^(\d+)/);
+    return uidMatch
+      ? `ds_user_id=${uidMatch[1]}; sessionid=${envSession}`
+      : `sessionid=${envSession}`;
   }
 
   return '';
@@ -381,6 +389,84 @@ async function downloadBufferFromUrl(mediaUrl, defaultExt = 'jpg', type = 'photo
 
 const IG_MOBILE_UA =
   'Instagram 269.0.0.18.75 Android (33/13; 480dpi; 1080x2400; samsung; SM-G991B; o1s; exynos2100; en_US; 443292437)';
+
+const IG_SHORTCODE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+function shortcodeToMediaId(shortcode) {
+  if (!shortcode) return null;
+  let id = 0n;
+  for (const ch of shortcode) {
+    const idx = IG_SHORTCODE_ALPHABET.indexOf(ch);
+    if (idx === -1) return null;
+    id = id * 64n + BigInt(idx);
+  }
+  return id.toString();
+}
+
+/**
+ * Pure-Node Instagram Reel/Post/Carousel extractor via mobile media/info API (no yt-dlp or ffmpeg needed).
+ */
+async function fetchInstagramByMobileApi(url, type, cookieHeader) {
+  if (!cookieHeader) return null;
+  const match = url.match(/\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+  const shortcode = match?.[1];
+  if (!shortcode) return null;
+
+  const mediaId = shortcodeToMediaId(shortcode);
+  if (!mediaId) return null;
+
+  try {
+    const res = await axios.get(`https://i.instagram.com/api/v1/media/${mediaId}/info/`, {
+      headers: {
+        'User-Agent': IG_MOBILE_UA,
+        'X-IG-App-ID': '936619743392459',
+        'X-ASBD-ID': '129477',
+        'Cookie': cookieHeader
+      },
+      timeout: 12000
+    });
+
+    const item = res.data?.items?.[0];
+    if (!item) return null;
+
+    const targetItem = Array.isArray(item.carousel_media) && item.carousel_media.length > 0
+      ? item.carousel_media[0]
+      : item;
+
+    const videoUrl = targetItem.video_versions?.[0]?.url || item.video_versions?.[0]?.url;
+    const imageUrl =
+      targetItem.image_versions2?.candidates?.[0]?.url ||
+      item.image_versions2?.candidates?.[0]?.url;
+
+    if (videoUrl && type !== 'photo') {
+      const downloaded = await downloadBufferFromUrl(videoUrl, 'mp4', type);
+      return {
+        ...downloaded,
+        title: item.caption?.text?.slice(0, 120) || 'Instagram Reel',
+        thumbnailUrl: imageUrl || null,
+        platform: 'instagram'
+      };
+    }
+
+    if (imageUrl) {
+      const downloaded = await downloadBufferFromUrl(imageUrl, 'jpg', 'photo');
+      return {
+        ...downloaded,
+        title: item.caption?.text?.slice(0, 120) || 'Instagram Photo',
+        platform: 'instagram'
+      };
+    }
+  } catch (err) {
+    const status = err.response?.status;
+    if (status === 401 || err.response?.data?.require_login) {
+      logger.warn('[Instagram Mobile API] Session cookie expired or invalid (401 require_login). Refresh INSTAGRAM_SESSION_ID / cookies.txt.');
+      return { authExpired: true };
+    }
+    logger.debug(`[Instagram Mobile API] notice for ${shortcode}: ${err.message}`);
+  }
+
+  return null;
+}
 
 /**
  * Fetches Instagram Story or Highlight media via Instagram mobile reels_media API.
@@ -611,7 +697,19 @@ export async function fetchInstagram(url, type = 'video', quality = 'best') {
     }
   }
 
-  // 3. Video / Reel / Story / Highlight -> yt-dlp fallback
+  // 3. Reel / Post / Photo -> fast pure-Node mobile API first (works on Linux hosts without yt-dlp/ffmpeg)
+  let sessionExpired = false;
+  if (type !== 'audio' && /\/(?:reel|reels|p|tv)\//i.test(url)) {
+    const mobileRes = await fetchInstagramByMobileApi(url, type, cookieHeader);
+    if (mobileRes?.success) {
+      return mobileRes;
+    }
+    if (mobileRes?.authExpired) {
+      sessionExpired = true;
+    }
+  }
+
+  // 4. Video / Reel / Story / Highlight / Audio -> yt-dlp fallback
   if (type !== 'photo') {
     const canonicalUrl = /\/(?:reel|reels|p|tv)\//i.test(url) ? url.replace(/[?#].*$/, '') : url;
     const ytdlpRes = await downloadMediaYtDlp(canonicalUrl, type, quality);
@@ -650,7 +748,9 @@ export async function fetchInstagram(url, type = 'video', quality = 'best') {
 
   return {
     success: false,
-    error: 'Could not extract Instagram media. Ensure the post is public or configure INSTAGRAM_SESSION_ID / cookies.txt.'
+    error: sessionExpired
+      ? 'Your INSTAGRAM_SESSION_ID / cookies.txt has expired. Please refresh it in .env / hosting panel.'
+      : 'Could not extract Instagram media. Ensure the post is public or configure a valid INSTAGRAM_SESSION_ID / cookies.txt.'
   };
 }
 
